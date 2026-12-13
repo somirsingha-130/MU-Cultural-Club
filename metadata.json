@@ -1,0 +1,6 @@
+{
+  "name": "MU Cultural Club",
+  "description": "Official portal for Metropolitan University Cultural Club - uniting hearts through culture, music, performing arts, and student creativity in Sylhet, Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

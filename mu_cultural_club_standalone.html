@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MU Cultural Club - Metropolitan University</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #c91c1c;
+            --primary-dark: #9e1414;
+            --secondary: #1e293b;
+            --dark-blue-bg: #0c1830;
+            --accent: #f59e0b;
+            --bg-light: #f8fafc;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION HEADER --- */
+        header {
+            background: var(--dark-blue-bg);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 42px;
+            height: 42px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 3px;
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text .uni-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text .uni-sub {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #93c5fd;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: white;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-search {
+            color: white;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.08);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: background 0.2s;
+        }
+        .nav-search:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            background: linear-gradient(rgba(12, 24, 48, 0.82), rgba(12, 24, 48, 0.9)), url('555602994_122264737562224521_112138577504790101_n.jpg') center/cover no-repeat;
+            color: var(--white);
+            padding: 7rem 2rem 9rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-subtitle-top {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fbbf24;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-section h1 span {
+            color: #fbbf24;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .btn-solid {
+            background: #ffffff;
+            color: #0c1830;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-solid:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        /* --- STATS BAR --- */
+        .stats-container {
+            max-width: 1100px;
+            margin: -4rem auto 5rem;
+            background: #0c1830;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 2.2rem 1rem;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .stat-box {
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-box:last-child {
+            border-right: none;
+        }
+
+        .stat-box i {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.1rem;
+        }
+
+        .stat-box p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* --- MAIN LAYOUT CONTAINER --- */
+        .main-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- DEFINING CULTURE SECTION --- */
+        .culture-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .culture-logo-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 380px;
+        }
+
+        .culture-logo-card img {
+            max-width: 100%;
+            height: auto;
+            max-height: 280px;
+            object-fit: contain;
+        }
+
+        .culture-content .core-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #2563eb;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .culture-content h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .culture-content > p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .mission-values-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .mv-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .mv-icon {
+            width: 38px;
+            height: 38px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .mv-text h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.2rem;
+        }
+
+        .mv-text p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* --- UPCOMING ACTIVITIES SECTION --- */
+        .section-header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title-box span {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #2563eb;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .section-title-box h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .view-all-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.3s;
+        }
+
+        .view-all-btn:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-img-wrap {
+            height: 210px;
+            position: relative;
+            background: #1e293b;
+        }
+
+        .activity-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .activity-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .activity-details {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .activity-date-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-details h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .activity-location-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .activity-location-row span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .details-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .details-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- MOMENTS THAT DEFINE US --- */
+        .moments-section {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .moments-section .sub-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #2563eb;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .moments-section h3 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .moments-section > p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .moments-gallery-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .moment-card-large {
+            height: 340px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            background: #0f172a;
+        }
+
+        .moment-card-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .moment-card-large img:hover {
+            transform: scale(1.03);
+        }
+
+        .moments-right-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .moment-card-small {
+            height: 160px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            background: #0f172a;
+        }
+
+        .moment-card-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .moment-card-small img:hover {
+            transform: scale(1.03);
+        }
+
+        .moment-card-wide {
+            grid-column: span 2;
+            height: 168px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            background: #0f172a;
+        }
+
+        .moment-card-wide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .moment-card-wide img:hover {
+            transform: scale(1.03);
+        }
+
+        .btn-gallery-center {
+            display: inline-block;
+            background: #7c3aed;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-gallery-center:hover {
+            background: #6d28d9;
+        }
+
+        /* --- BE PART OF OUR LEGACY BANNER --- */
+        .legacy-banner {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.2);
+        }
+
+        .legacy-banner h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .legacy-banner p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.85);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .legacy-banner-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-white-solid {
+            background: white;
+            color: #1d4ed8;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-white-solid:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .btn-white-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-white-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background: white;
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col .footer-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-area img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .footer-logo-area span {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-col p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .contact-info-list div {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .contact-info-list i {
+            margin-top: 3px;
+            color: #2563eb;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-icons a {
+            width: 32px;
+            height: 32px;
+            background: #f1f5f9;
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1150px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        @media(max-width: 992px) {
+            .stats-container { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; padding: 2rem; }
+            .stat-box { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; }
+            .culture-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .activities-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media(max-width: 768px) {
+            .hero-section h1 { font-size: 2.3rem; }
+            .activities-grid, .moments-gallery-grid, .moments-right-grid { grid-template-columns: 1fr; }
+            .moment-card-wide { grid-column: span 1; }
+            nav ul { display: none; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header>
+        <div class="top-nav">
+            <a href="#hero" class="logo-container">
+                <div class="logo-circle" style="border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(255,255,255,0.3); width: 48px; height: 48px; padding: 4px;">
+                    <img src="/metropolitan-university-bangladesh-logo-png_seeklogo-386522.png" alt="Metropolitan University Logo">
+                </div>
+                <div class="logo-text">
+                    <span class="uni-name">METROPOLITAN UNIVERSITY</span>
+                    <span class="uni-sub">BANGLADESH</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#hero" style="color: white; font-weight: 600;">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#committee">Executive Committee</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="nav-search" title="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-subtitle-top">MU CULTURAL CLUB PRESENT</div>
+        <h1>UNITING HEARTS THROUGH <span>CULTURE</span> AND CREATIVITY</h1>
+        <div class="hero-btns">
+            <a href="#activities" class="btn-outline">Explore Our Activities <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem; margin-left: 6px;"></i></a>
+            <a href="#contact" class="btn-solid">Join MU Club</a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-container">
+        <div class="stat-box">
+            <i class="fa-solid fa-users"></i>
+            <h3>100+</h3>
+            <p>Active Members</p>
+        </div>
+        <div class="stat-box">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h3>5+</h3>
+            <p>Annual Events</p>
+        </div>
+        <div class="stat-box">
+            <i class="fa-solid fa-award"></i>
+            <h3>3+</h3>
+            <p>Performers Teams</p>
+        </div>
+        <div class="stat-box">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h3>15+</h3>
+            <p>Years of Legacy</p>
+        </div>
+    </div>
+
+    <div class="main-container">
+        
+        <!-- Defining Culture Section -->
+        <div id="about" class="culture-grid">
+            <div class="culture-logo-card">
+                <img src="src/assets/images/regenerated_image_1792323758547.jpg" onerror="this.src='public/mucc-logo.svg'" alt="MU Cultural Club Official Logo">
+            </div>
+            <div class="culture-content">
+                <span class="core-tag">CORE PURPOSE</span>
+                <h2>Defining Culture at Metropolitan University</h2>
+                <p>The MU Cultural Club is more than just an organization; it's a family. We strive to maintain the traditional essence of our heritage while embracing modern creative expressions. Our mission is to ensure every student finds a voice through the arts.</p>
+                
+                <div class="mission-values-list">
+                    <div class="mv-item">
+                        <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="mv-text">
+                            <h4>Our Mission</h4>
+                            <p>To create an inclusive platform where students can express their artistic passions and celebrate cultural diversity.</p>
+                        </div>
+                    </div>
+                    <div class="mv-item">
+                        <div class="mv-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="mv-text">
+                            <h4>Our Values</h4>
+                            <p>Rooted in respect, integrity, and creative excellence, we foster an environment of mutual growth and institutional pride.</p>
+                        </div>
+                    </div>
+                    <div class="mv-item">
+                        <div class="mv-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                        <div class="mv-text">
+                            <h4>Our Vision</h4>
+                            <p>Becoming the premier cultural hub in the region recognized for excellence in performing arts and community engagement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming Activities Section -->
+        <div id="activities" class="section-header-wrap">
+            <div class="section-title-box">
+                <span>STAY UPDATED</span>
+                <h3>Upcoming Activities</h3>
+            </div>
+            <a href="#activities" class="view-all-btn">View All Events <i class="fa-solid fa-arrow-right" style="font-size: 0.75rem;"></i></a>
+        </div>
+
+        <div class="activities-grid">
+            <!-- Activity 1 -->
+            <div class="activity-card">
+                <div class="activity-img-wrap">
+                    <img src="/src/assets/images/fest_performance_stage_1792160183499.jpg" alt="Annual Cultural Fest">
+                    <span class="activity-badge">Performance</span>
+                </div>
+                <div class="activity-details">
+                    <div class="activity-date-row">
+                        <i class="fa-regular fa-calendar"></i> Dec 25, 2026
+                    </div>
+                    <h4>Annual Cultural Fest</h4>
+                    <div class="activity-location-row">
+                        <span><i class="fa-solid fa-location-dot"></i> Main Auditorium</span>
+                        <a href="#activities" class="details-link">Details <i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2 -->
+            <div class="activity-card">
+                <div class="activity-img-wrap">
+                    <img src="/src/assets/images/workshop_music_dance_1792160184594.jpg" alt="Dance & Singing Workshop">
+                    <span class="activity-badge">Workshop</span>
+                </div>
+                <div class="activity-details">
+                    <div class="activity-date-row">
+                        <i class="fa-regular fa-calendar"></i> Jan 12, 2027
+                    </div>
+                    <h4>Dance & Singing Workshop</h4>
+                    <div class="activity-location-row">
+                        <span><i class="fa-solid fa-location-dot"></i> Student Lounge</span>
+                        <a href="#activities" class="details-link">Details <i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3 -->
+            <div class="activity-card">
+                <div class="activity-img-wrap">
+                    <img src="/src/assets/images/poetry_acoustic_night_1792160184772.jpg" alt="Poetry & Recitation Night">
+                    <span class="activity-badge">Literature</span>
+                </div>
+                <div class="activity-details">
+                    <div class="activity-date-row">
+                        <i class="fa-regular fa-calendar"></i> Feb 06, 2027
+                    </div>
+                    <h4>Poetry & Recitation Night</h4>
+                    <div class="activity-location-row">
+                        <span><i class="fa-solid fa-location-dot"></i> Open Air Theatre</span>
+                        <a href="#activities" class="details-link">Details <i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Moments That Define Us Section -->
+        <div id="gallery" class="moments-section">
+            <span class="sub-tag">VISUAL JOURNEY</span>
+            <h3>Moments that Define Us</h3>
+            <p>Take a glimpse into the vibrant world of MU Cultural Club. From grand stage performances to intimate workshops, every moment is a celebration of talent.</p>
+
+            <div class="moments-gallery-grid">
+                <div class="moment-card-large">
+                    <img src="/src/assets/images/poetry_acoustic_night_1792160184772.jpg" alt="Live Music Performance">
+                </div>
+                <div class="moments-right-grid">
+                    <div class="moment-card-small">
+                        <img src="/src/assets/images/fest_performance_stage_1792160183499.jpg" alt="Group Performance">
+                    </div>
+                    <div class="moment-card-small">
+                        <img src="/src/assets/images/workshop_music_dance_1792160184594.jpg" alt="Instrumental Session">
+                    </div>
+                    <div class="moment-card-wide">
+                        <img src="/src/assets/images/hero_cultural_fest_1792160182648.jpg" alt="Stage Concert">
+                    </div>
+                </div>
+            </div>
+
+            <a href="#gallery" class="btn-gallery-center">Enter Full Gallery</a>
+        </div>
+
+        <!-- Be Part of Our Legacy Banner -->
+        <div class="legacy-banner">
+            <h3>Be Part of Our Legacy</h3>
+            <p>Whether you're a singer, dancer, poet, organizer, or simply a culture enthusiast, there's a place for you in our club. Join us to develop your skills and make lifelong memories.</p>
+            <div class="legacy-banner-btns">
+                <a href="#contact" class="btn-white-solid">Apply for Membership</a>
+                <a href="#contact" class="btn-white-outline">Contact Our Team</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo-area">
+                    <img src="src/assets/images/regenerated_image_1793054767224.jpg" alt="MU Cultural Club Logo">
+                    <span>MU Cultural Club</span>
+                </div>
+                <p>Celebrating culture, fostering creativity, and building a vibrant student community at Metropolitan University. Join us in our journey of artistic expression.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#activities">Events & Workshops</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Contact Us</h5>
+                <div class="contact-info-list">
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Metropolitan University Campus, Sylhet</span>
+                    </div>
+                    <div>
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>culturalclub@metrouni.edu.bd</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+880 1234-567890</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Follow Us</h5>
+                <p>Stay updated with our latest events and gallery highlights across campus social channels.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Metropolitan University Cultural Club. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
